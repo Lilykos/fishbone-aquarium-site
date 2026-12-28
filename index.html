@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-look="glow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fishbone Aquarium — Your tasks, in motion</title>
+  <meta name="description" content="Turn a fishbone Progress run into a living aquarium in your Orca sidebar. Meet the fish, feed them and watch the 32-second demo.">
+  <link rel="icon" href="media/logo.svg">
+  <link rel="canonical" href="https://lilykos.github.io/fishbone-aquarium-site/">
+  <meta name="theme-color" content="#051728">
+  <meta property="og:title" content="fishbone Aquarium">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="A companion plugin to fishbone Progress. Watch tasks swim through your Orca sidebar.">
+  <meta property="og:url" content="https://lilykos.github.io/fishbone-aquarium-site/">
+  <meta property="og:image" content="https://lilykos.github.io/fishbone-aquarium-site/media/cover.webp">
+  <meta property="og:image:alt" content="fishbone Aquarium showing a demo checkout redesign run">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="site.css">
+  <script src="tank.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M10 4Q11 13 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 1v7m-3.5-3.5h7"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 7q2 2 5 0t5 0 5 0 5 0M2 12q2 2 5 0t5 0 5 0 5 0M2 17q2 2 5 0t5 0 5 0 5 0"/></symbol>
+  <symbol id="ink" viewBox="0 0 24 24"><path d="M12 2Q5 11 5 14a7 7 0 1 0 14 0Q19 11 12 2ZM9 14q0 3 3 3"/></symbol>
+</svg>
+<a class="skip" href="#how">Skip the aquarium</a>
+<main>
+  <section class="ocean" aria-labelledby="title">
+    <canvas id="water" aria-hidden="true"></canvas>
+    <header class="wrap">
+      <a href="./" aria-label="fishbone Aquarium home"><img src="media/wordmark.svg" alt="fishbone Aquarium" width="166" height="51"></a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#demo">Demo</a>
+        <a href="#install">Install</a>
+        <a class="github" href="https://github.com/Lilykos/fishbone-aquarium-site">GitHub <svg><use href="#up"/></svg></a>
+      </nav>
+    </header>
+    <div class="intro">
+      <h1 id="title">Your tasks, <em>in motion.</em></h1>
+      <p>A companion plugin to <a href="https://lilykos.github.io/fishbone-progress/">fishbone Progress</a> that turns your Orca sidebar into a living aquarium.</p>
+      <div class="actions">
+        <a class="button primary" href="#install"><svg><use href="#down"/></svg>Install Aquarium</a>
+        <a class="button watch" href="#demo"><svg><use href="#play"/></svg>Watch demo <span>0:32</span></a>
+      </div>
+    </div>
+    <div id="school" role="group" aria-label="Explore sample tasks"></div>
+    <div class="controls" hidden>
+      <div class="bar" role="group" aria-label="Aquarium look">
+        <button data-mode="ink" aria-pressed="false"><svg><use href="#ink"/></svg>Ink</button>
+        <button data-mode="water" aria-pressed="false"><svg><use href="#wave"/></svg>Still water</button>
+        <button data-mode="glow" aria-pressed="true"><svg><use href="#star"/></svg>Glow</button>
+      </div>
+      <button class="motion" aria-label="Pause animation"><svg><use href="#pause"/></svg></button>
+    </div>
+    <button id="feed" hidden>Click the water to feed the fish</button>
+  </section>
+  <section id="how" class="wrap">
+    <div class="guide">
+      <div class="eyebrow">How it works</div>
+      <h2>One run. <em>Two views.</em></h2>
+      <p>Keep your project in <a href="https://lilykos.github.io/fishbone-progress/">fishbone Progress</a>. Aquarium reads the same local log and shows you what’s happening in the worktree you have open.</p>
+      <dl>
+        <dt><svg viewBox="0 0 42 30"><path d="M3 7 12 15 3 23Q6 15 3 7ZM12 15C18 2 34 6 40 15C34 24 18 28 12 15ZM20 8 24 3 29 7"/><circle cx="33" cy="14" r="1"/></svg>Every task is a fish</dt>
+        <dd>Its size reflects the task’s points. Its icon and color tell you whether an agent is building, verifying or reviewing.</dd>
+        <dt><svg viewBox="0 0 42 34"><path d="M12 23C1 23 1 9 11 9C13 0 24 0 27 6C39 3 42 21 30 23Z"/><circle cx="15" cy="30" r="2"/><path d="M18 11c0-4 7-4 7 0 0 2-3.5 2-3.5 4m0 3h.1"/></svg>Questions bubble up</dt>
+        <dd>Hover over a fish or use the arrow keys in the tank to see what your agent needs and whether it’s still working.</dd>
+        <dt><svg viewBox="0 0 42 32"><path d="M4 26a17 17 0 0 1 34 0ZM21 26 9 14m12 12V9m0 17 12-12"/><circle cx="33" cy="24" r="5" fill="#071625"/></svg>Deliverables settle on the sand</dt>
+        <dd>Each shell holds a piece of finished work. Look for a check when it’s reviewed or a dot when changes are requested.</dd>
+      </dl>
+    </div>
+    <figure id="demo">
+      <video controls playsinline preload="none" width="1280" height="720" poster="media/cover.webp" aria-label="Watch the fishbone Aquarium demo, 32 seconds" aria-describedby="description">
+        <source src="media/fishbone-aquarium.mp4" type="video/mp4">
+        <a href="media/fishbone-aquarium.mp4">Download the demo</a>
+      </video>
+      <figcaption>
+        <details>
+          <summary>Read the demo</summary>
+          <p id="description">An instrumental score plays. Progress and Aquarium show the same checkout redesign, with three of nine tasks done. A wrench, an eye and a shield identify the Build, Review and Verify fish. Hovering reveals a shipping question asking whether to show a delivery range. Three shells show work ready for review, work needing changes and reviewed work. The run ends and the tank turns to night. Open fishbone Aquarium, a companion plugin to fishbone Progress, in Orca’s sidebar.</p>
+        </details>
+        <a download href="media/fishbone-aquarium.mp4"><svg><use href="#down"/></svg>Download MP4 · 8.3 MB</a>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="install">
+    <div class="wrap">
+      <div class="eyebrow">Install</div>
+      <h2>Bring the tank <em>to Orca.</em></h2>
+      <p>You’ll need <a href="https://orca.dev/">Orca</a> on macOS, <a href="https://lilykos.github.io/fishbone-progress/#install">fishbone Progress</a> and access to the private Aquarium repository.</p>
+      <div class="command">
+        <code>orca plugin install https://github.com/Lilykos/fishbone-aquarium</code>
+        <button id="copy" hidden><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></svg><span aria-live="polite">Copy</span></button>
+      </div>
+      <p>Run the command, approve the requested access, then choose <strong>Aquarium: Open panel</strong>. The tank is read-only and sends no telemetry.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <img src="media/wordmark.svg" width="130" height="40" alt="fishbone Aquarium">
+  <a href="https://lilykos.github.io/fishbone-progress/">fishbone Progress <svg><use href="#up"/></svg></a>
+  <a href="https://github.com/Lilykos/fishbone-aquarium-site">GitHub <svg><use href="#up"/></svg></a>
+</footer>
+</body>
+</html>
